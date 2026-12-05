@@ -15,6 +15,7 @@ import orderRoutes from "./routes/orders.js";
 import contactRoutes from "./routes/contacts.js";
 import reviewRoutes from "./routes/reviews.js";
 import aiRoutes from "./routes/ai.js";
+import emailPreferencesRoutes from "./routes/emailPreferences.js";
 import logger from "./utils/logger.js";
 import { seedDatabase } from "./utils/seeder.js";
 import { testEmailConfig, sendOrderConfirmationEmail } from "./services/emailService.js";
@@ -167,6 +168,7 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/contacts", contactRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/email-preferences", emailPreferencesRoutes);
 
 // API root response
 app.get("/", (_req, res) => {
