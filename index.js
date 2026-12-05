@@ -16,6 +16,8 @@ import contactRoutes from "./routes/contacts.js";
 import reviewRoutes from "./routes/reviews.js";
 import aiRoutes from "./routes/ai.js";
 import emailPreferencesRoutes from "./routes/emailPreferences.js";
+import cartAbandonmentRoutes from "./routes/cartAbandonment.js";
+import { initCronJobs } from "./services/cronScheduler.js";
 import logger from "./utils/logger.js";
 import { seedDatabase } from "./utils/seeder.js";
 import { testEmailConfig, sendOrderConfirmationEmail } from "./services/emailService.js";
@@ -169,6 +171,7 @@ app.use("/api/contacts", contactRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/ai", aiRoutes);
 app.use("/api/email-preferences", emailPreferencesRoutes);
+app.use("/api/cart-abandonment", cartAbandonmentRoutes);
 
 // API root response
 app.get("/", (_req, res) => {
@@ -204,6 +207,9 @@ async function start() {
       
       // Seed database with sample data if empty
       await seedDatabase();
+      
+      // Initialize cron jobs after MongoDB connection
+      initCronJobs();
     } catch (error) {
       console.warn("MongoDB unavailable, using JSON fallback:", error.message);
     }

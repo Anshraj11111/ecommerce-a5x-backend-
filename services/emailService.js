@@ -78,7 +78,7 @@ function getTransporter() {
  * Professional Email Service - SMTP with Resend API fallback
  * Guaranteed email delivery for production use
  */
-async function sendEmailSafely(mailOptions) {
+export async function sendEmailSafely(mailOptions) {
   // Try Resend API first (most reliable for hosting platforms)
   if (process.env.RESEND_API_KEY) {
     try {
@@ -841,3 +841,5 @@ export async function sendCancellationEmail(order, reason = '') {
     console.error('📧 Cancellation email failed but order processing will continue');
   }
 }
+
+

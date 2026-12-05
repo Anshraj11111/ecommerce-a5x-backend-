@@ -116,6 +116,29 @@ router.post('/', async (req, res) => {
         // TODO: Add fallback notification (SMS, webhook, etc.)
       });
 
+      // Track checkout completion for abandoned cart recovery
+      try {
+        const CustomerEvent = mongoose.model('CustomerEvent');
+        const User = mongoose.model('User');
+        const user = await User.findOne({ email: order.customerEmail });
+        if (user) {
+          await CustomerEvent.create({
+            userId: user._id,
+            email: user.email,
+            eventType: 'checkout_completed',
+            eventData: {
+              orderId: order._id,
+              orderNumber: order.orderNumber,
+              timestamp: new Date()
+            }
+          });
+          console.log(`✅ Checkout completed tracked for ${order.customerEmail}`);
+        }
+      } catch (trackError) {
+        console.error('❌ Failed to track checkout completion:', trackError);
+        // Don't block order creation if tracking fails
+      }
+
       return res.status(201).json({
         success: true,
         message: 'Order placed successfully',
