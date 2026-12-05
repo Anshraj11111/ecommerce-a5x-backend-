@@ -139,7 +139,7 @@ export async function sendWinBackEmail(user, lastOrder) {
       from: process.env.EMAIL_FROM || `A5X Industries <${process.env.EMAIL_USER}>`,
       to: user.email,
       replyTo: process.env.EMAIL_USER,
-      subject: `🤖 We miss you! Here's 15% OFF to welcome you back`,
+      subject: `🤖 We miss you! Check out what's new at A5X`,
       html
     });
 
@@ -223,7 +223,7 @@ export async function processWinBackCampaigns() {
           name: user.name || 'Customer',
           userId: user._id,
           emailType: 'win_back',
-          subject: '🤖 We miss you! Here\'s 15% OFF to welcome you back',
+          subject: '🤖 We miss you! Check out what\'s new at A5X',
           triggerType: 'scheduled',
           metadata: {
             lastOrderDate: userOrder.lastOrderDate,
