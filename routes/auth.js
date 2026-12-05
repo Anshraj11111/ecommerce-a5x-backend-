@@ -4,6 +4,7 @@ import User from "../models/User.js";
 import mongoose from "mongoose";
 import { generateToken, authenticateToken } from "../middleware/auth.js";
 import { validate, schemas } from "../middleware/validation.js";
+import { sendWelcomeEmail } from "../services/emailService.js";
 
 const router = express.Router();
 
@@ -68,6 +69,12 @@ router.post("/signup", validate(schemas.signup), async (req, res, next) => {
     console.log('Saving new user to MongoDB...');
     await user.save();
     console.log('User saved successfully:', user._id);
+
+    // Send welcome email (async, non-blocking)
+    sendWelcomeEmail(user.email, user.username).catch(err => {
+      console.error(`❌ Welcome email failed for ${user.email}:`, err.message);
+      // Email failure doesn't block signup - logged only
+    });
 
     // Generate token
     const token = generateToken(user._id, user.username, user.email, user.role);

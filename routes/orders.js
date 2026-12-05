@@ -99,6 +99,12 @@ router.post('/', async (req, res) => {
       });
       await order.save();
 
+      // Send order confirmation email to customer (async, non-blocking)
+      sendOrderConfirmationEmail(order).catch(err => {
+        console.error(`❌ Order confirmation email failed for ${order.customerEmail}:`, err.message);
+        // Email failure doesn't block order creation - logged only
+      });
+
       // Alert admin immediately when new order arrives
       sendAdminNewOrderAlert(order).catch(e => {
         console.error(`❌ ADMIN ALERT FAILED for order #${order.orderNumber}:`, {
@@ -133,6 +139,12 @@ router.post('/', async (req, res) => {
     };
     orders.unshift(newOrder);
     await writeOrdersFallback(orders);
+
+    // Send order confirmation email to customer (async, non-blocking)
+    sendOrderConfirmationEmail(newOrder).catch(err => {
+      console.error(`❌ Order confirmation email failed for ${newOrder.customerEmail}:`, err.message);
+      // Email failure doesn't block order creation - logged only
+    });
 
     // Alert admin immediately when new order arrives
     sendAdminNewOrderAlert(newOrder).catch(e => {
