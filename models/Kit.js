@@ -25,6 +25,12 @@ const kitSchema = new mongoose.Schema(
     compatibility: [{ type: String }],
     software: [{ type: String }],
     
+    // Inventory Management
+    inStock: { type: Boolean, default: true },
+    stockQuantity: { type: Number, default: 0 },
+    lowStockThreshold: { type: Number, default: 5 }, // Alert when stock below this
+    sku: { type: String, default: "" }, // Stock Keeping Unit
+    
     // Publishing status
     isPublished: { type: Boolean, default: true }
   },
