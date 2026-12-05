@@ -76,6 +76,8 @@ router.post('/', async (req, res) => {
       subtotal,
       shippingCost,
       tax,
+      discountCode,
+      discountAmount,
       total,
       paymentMethod,
       customerNotes
@@ -86,6 +88,21 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ error: 'Missing required fields' });
     }
 
+    // If discount code is provided, increment its usage count
+    if (discountCode && discountAmount && discountAmount > 0) {
+      try {
+        const DiscountCode = mongoose.model('DiscountCode');
+        const discount = await DiscountCode.findOne({ code: discountCode.toUpperCase() });
+        if (discount) {
+          await discount.incrementUsage();
+          console.log(`✅ Discount code ${discountCode} usage incremented to ${discount.usesCount + 1}`);
+        }
+      } catch (discountError) {
+        console.error('❌ Failed to increment discount usage:', discountError);
+        // Don't block order creation if discount tracking fails
+      }
+    }
+
     const orderNumber = await getNextOrderNumber();
     const now = new Date().toISOString();
 
@@ -94,7 +111,10 @@ router.post('/', async (req, res) => {
       const order = new Order({
         orderNumber,
         customerName, customerEmail, customerPhone, address, items,
-        subtotal, shippingCost: shippingCost || 0, tax: tax || 0, total,
+        subtotal, shippingCost: shippingCost || 0, tax: tax || 0, 
+        discountCode: discountCode || undefined,
+        discountAmount: discountAmount || 0,
+        total,
         paymentMethod: paymentMethod || 'cod', customerNotes
       });
       await order.save();

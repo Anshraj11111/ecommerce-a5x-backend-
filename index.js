@@ -17,6 +17,7 @@ import reviewRoutes from "./routes/reviews.js";
 import aiRoutes from "./routes/ai.js";
 import emailPreferencesRoutes from "./routes/emailPreferences.js";
 import cartAbandonmentRoutes from "./routes/cartAbandonment.js";
+import discountRoutes from "./routes/discounts.js";
 import { initCronJobs } from "./services/cronScheduler.js";
 import logger from "./utils/logger.js";
 import { seedDatabase } from "./utils/seeder.js";
@@ -172,6 +173,7 @@ app.use("/api/reviews", reviewRoutes);
 app.use("/api/ai", aiRoutes);
 app.use("/api/email-preferences", emailPreferencesRoutes);
 app.use("/api/cart-abandonment", cartAbandonmentRoutes);
+app.use("/api/discounts", discountRoutes);
 
 // API root response
 app.get("/", (_req, res) => {
