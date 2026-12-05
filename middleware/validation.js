@@ -83,7 +83,12 @@ export const schemas = {
     temperature: Joi.string().allow(''),
     compatibility: Joi.array().items(Joi.string()),
     software: Joi.array().items(Joi.string()),
-    isPublished: Joi.boolean()
+    isPublished: Joi.boolean(),
+    // Inventory management fields
+    inStock: Joi.boolean(),
+    stockQuantity: Joi.number().min(0).allow(null),
+    lowStockThreshold: Joi.number().min(0).allow(null),
+    sku: Joi.string().allow('', null)
   }),
 
   course: Joi.object({
